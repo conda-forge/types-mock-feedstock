@@ -9,14 +9,14 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/t/types-mock/types_mock-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/t/types-mock/types_mock-${{ version }}.tar.gz
   sha256: 3ed9872e664223ae573d75670dc2d5b6ab2cabde0d8ad318364a1080bf4e6f7f
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
@@ -28,15 +28,20 @@ requirements:
 
 tests:
   - package_contents:
+      strict: true
       site_packages:
-        - mock-stubs/__init__.pyi
+        - mock-stubs/*.{pyi,typed,toml}
+        - types_mock-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*m-${{ vers
 
 about:
-  homepage: https://github.com/python/typeshed
+  homepage: https://pypi.org/project/types-mock
+  repository: https://github.com/python/typeshed/tree/main/stubs/mock
   summary: Typing stubs for mock
   license: Apache-2.0 AND MIT
   license_file: LICENSE
