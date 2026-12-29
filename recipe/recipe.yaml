@@ -31,13 +31,13 @@ tests:
       strict: true
       site_packages:
         - mock-stubs/*.{pyi,typed,toml}
-        - types_mock-${{ version }}.dist-info/**
+        - types_simplejson-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
       python_version:
         - ${{ python_min }}.*
-        - ${{ python_check_max }}.*m-${{ vers
+        - ${{ python_check_max }}.*
 
 about:
   homepage: https://pypi.org/project/types-mock
