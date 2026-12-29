@@ -31,7 +31,7 @@ tests:
       strict: true
       site_packages:
         - mock-stubs/*.{pyi,typed,toml}
-        - types_simplejson-${{ version }}.dist-info/**
+        - types_mock-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
